@@ -1,0 +1,67 @@
+/* Bootstrap 5.3.9 的載入與配色。
+   放進 layer 之後，style.css 的樣式一定優先，Bootstrap 的預設外觀不會蓋掉網站原本的設計。
+   用到的元件：Navbar、Collapse、Grid（row / col）、Accordion、Table、Input group、Card、工具類別（h-100、g-3、d-none…） */
+@import url("bootstrap.min.css") layer(bootstrap);
+
+/* ---- 把 Bootstrap 的變數換成網站的深色橘藍配色 ---- */
+:root{
+  --nav-h:52px;
+  --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-body-line-height:1.8;
+  --bs-font-sans-serif:"Noto Sans TC",system-ui,sans-serif;
+  --bs-primary:var(--or);--bs-secondary:var(--bl);
+  --bs-border-color:var(--line);--bs-secondary-color:var(--mute);
+  --bs-link-color:var(--ink);--bs-focus-ring-color:rgba(255,90,31,.35);
+  scroll-behavior:auto;
+}
+
+/* ---- 導覽列 ---- */
+.tabs.navbar{min-height:var(--nav-h)}
+.tabs .navbar-brand{text-decoration:none;margin-right:auto}
+.navbar-toggler{flex:none;width:44px;height:40px;padding:0;display:grid;place-items:center;border-radius:6px;--bs-navbar-toggler-focus-width:2px}
+.navbar-toggler-icon{width:22px;height:22px}
+.navbar-toggler:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (min-width:1200px){.navbar-toggler{display:none}}
+@media (max-width:1199.98px){
+  .tabs.navbar{background:#14151b}
+  .tabs .brand{padding:8px 0}
+  /* 選單蓋在內容上面，打開時頁面不會被往下推 */
+  .tabs .navbar-collapse{position:absolute;left:0;right:0;top:100%;background:#14151b;border-bottom:1px solid var(--line);max-height:calc(100dvh - var(--nav-h));overflow-y:auto}
+  .tabs .navbar-nav{padding:6px clamp(10px,3vw,40px) 14px}
+  .tabs .nav-link{padding:10px 14px}
+}
+
+/* ---- 表格 ---- */
+.og-tbl.table{--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-border-color:var(--line);font-size:.9rem}
+.og-tbl>:not(caption)>*>*{padding:9px 16px 9px 0;border-bottom-style:dashed}
+.og-tbl thead th{font-family:var(--en);font-size:1.1rem;color:#f6f1e8}
+.og-tbl tbody th{white-space:nowrap;font:400 .84rem var(--mono);color:var(--mute);letter-spacing:.04em}
+.og-tbl tbody td{width:45%}
+.cx-tbl thead th:nth-of-type(1){color:var(--or)}.cx-tbl thead th:nth-of-type(2){color:#9fb3ff}
+@media (max-width:640px){.og-tbl tbody th{font-size:.8rem;letter-spacing:0}.og-tbl>:not(caption)>*>*{padding-right:8px}}
+
+/* ---- 手風琴 ---- */
+.accordion{--bs-accordion-bg:transparent;--bs-accordion-color:var(--ink);--bs-accordion-border-color:var(--line);
+  --bs-accordion-btn-color:#ff8a5c;--bs-accordion-active-color:#ff8a5c;--bs-accordion-active-bg:transparent;
+  --bs-accordion-btn-focus-box-shadow:none;margin-top:12px}
+.accordion .accordion-header{margin:0;letter-spacing:0}
+.accordion .accordion-button{border:0;border-radius:0;padding:10px 2px;color:#ff8a5c;font-size:.95rem;text-align:left}
+.accordion .accordion-button:hover{box-shadow:none;color:#ffb08f}
+.accordion .accordion-button:active{scale:1}
+.accordion .accordion-button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.accordion .accordion-button::after{background-image:none;content:"＋";width:auto;height:auto;font-size:1.1rem;line-height:1}
+.accordion .accordion-button:not(.collapsed)::after{content:"－";transform:none}
+.accordion .accordion-body{padding:8px 2px 14px;font-size:.92rem}
+
+/* ---- 名詞搜尋欄 ---- */
+.input-group{max-width:420px;--bs-border-radius:999px}
+.input-group .input-group-text{padding-left:18px;background:rgba(255,255,255,.08);border-color:var(--line);color:var(--ink)}
+.input-group .form-control{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.input-group .form-control:focus{border-color:var(--or);box-shadow:0 0 0 .2rem rgba(255,90,31,.25)}
+
+/* ---- Bootstrap 會改到的小地方，恢復成網站原本的樣子 ---- */
+.card{--bs-card-border-radius:0}
+h1,h2,h3{line-height:inherit}
+dt{font-weight:400}
+input[type=checkbox]{margin:3px 3px 3px 4px}
+.vd-note{margin-top:0}
+.accordion-body>:first-child{margin-top:0}
